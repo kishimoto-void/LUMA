@@ -216,3 +216,17 @@ The following 94 entries are listed in the pinned manifest. Sizes and SHA-256 st
 | `tests/reports/2026-12-30_C2E_STRICT_INDEPENDENT_REVIEW_CHATGPT.md` | 51480 | `3196b15dd06950a0743b9419b133d00d1d179530e86d1a56bad5286f423c8435` | Review / validation evidence |
 
 `manifest.json` itself is the 95th file in the tree and is intentionally excluded from its own file list.
+
+---
+
+## 9. Addendum — 2026-12-31 verification and authority audit
+
+This addendum supersedes only the earlier SHA-256 limitation stated in this inventory. The preceding inventory sections remain a record of the original source-inventory pass.
+
+- Codex subsequently reported an independent PowerShell SHA-256 run against the pinned CLAY commit `a38a5c322b6b582dea026a4b00f97d85f3a326a9`: **94/94 PASS**, zero mismatches, missing, unavailable, or invalid entries; zero byte-size mismatches.
+- The reported manifest-content SHA-256 is `881a62e301532b77330070ccad1179b60fe3cc5f144dba7b004e882da14aa28f`.
+- The detailed 94-row CSV is currently a local Codex output artifact and has not yet been attached to this repository. The result is therefore recorded as Codex-reported; row-level independent audit remains pending.
+- See `docs/phase0/PHASE0_SHA256_VERIFICATION_REPORT_2026-12-31.md` for execution method, scope, limitations, and evidence provenance.
+- See `docs/phase0/ACTIVE_MAP_AND_REFERENCE_PROVENANCE_AUDIT_2026-12-31.md` for read-only reconciliation of Active Map authority, Validator/test surface, and all 36 reference files.
+
+The SHA-256 subtask is reported complete. The clean-environment Validator remains NOT RUN, and Phase 0 remains HOLD. No migration, implementation, release, or G01–G25 status change is implied.

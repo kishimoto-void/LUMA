@@ -67,12 +67,12 @@ At every phase gate, record one of these outcomes:
 
 - **Proceed:** the exit evidence is sufficient and the next phase has a defined purpose.
 - **Proceed with limits:** continue only with explicit scope restrictions, unresolved risks, and a review date.
-- **Hold:** pause because evidence, resources, dependencies, or an owner decision are missing.
-- **Stop / descope:** conclude that the proposed work is unnecessary, infeasible, disproportionate, or not justified by the evidence.
+- **Hold:** pause because evidence, resources, dependencies, or an owner decision are missing. The work may resume when the blocking condition is resolved.
+- **Stop / descope:** make an affirmative decision that the proposed work is unnecessary, infeasible, disproportionate, or not justified by the evidence. Record the reason and the scope being stopped or removed. Stop is not a synonym for “not enough information”; use Hold when the decision is deferred pending evidence.
 
-A Hold or Stop is a legitimate project result, not a failure to complete the roadmap. Do not create work merely to keep the phase sequence moving. The project owner retains final authority over scope and consequential decisions; reviewers provide evidence and challenge assumptions, not substitute approval.
+A Hold or Stop is a legitimate project result, not a failure to complete the roadmap. Do not create work merely to keep the phase sequence moving. The project owner retains final authority over scope and consequential decisions; reviewers provide evidence and challenge assumptions, not substitute approval. Record the rationale and any material disagreement so the decision remains understandable later; the decision record need not be a separate document when an existing PR, review, or phase report already captures it.
 
-Each phase gate must record: (1) evidence examined, (2) exit conditions met and unmet, (3) unresolved risks and disagreements, (4) cost/resource implications, (5) recommended outcome, and (6) the person responsible for the decision. A phase must not be marked complete merely because its tasks were attempted.
+Each phase gate must record only what is needed to make the decision traceable: evidence examined, material exit conditions met or unmet, unresolved risks or disagreements, relevant cost/resource implications, the recommended outcome, and who made the decision. Use a concise note or link to existing evidence where possible; do not require a new repetitive form or duplicate records merely to satisfy this list. A phase must not be marked complete merely because its tasks were attempted.
 
 ### Phase 0 — Establish source baseline
 

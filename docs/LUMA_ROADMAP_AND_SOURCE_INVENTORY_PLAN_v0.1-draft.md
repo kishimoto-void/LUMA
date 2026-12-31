@@ -59,6 +59,21 @@ Reviewers must record disagreement and uncertainty rather than silently harmoniz
 
 ## 5. Roadmap
 
+### Phase governance — stop, hold, and proceed are all valid outcomes
+
+The phases below are an ordered investigation plan, not a commitment to build every proposed component or to reach release. Each phase is a decision gate. Completing a phase does not automatically authorize the next phase, implementation, migration, API expenditure, or release.
+
+At every phase gate, record one of these outcomes:
+
+- **Proceed:** the exit evidence is sufficient and the next phase has a defined purpose.
+- **Proceed with limits:** continue only with explicit scope restrictions, unresolved risks, and a review date.
+- **Hold:** pause because evidence, resources, dependencies, or an owner decision are missing.
+- **Stop / descope:** conclude that the proposed work is unnecessary, infeasible, disproportionate, or not justified by the evidence.
+
+A Hold or Stop is a legitimate project result, not a failure to complete the roadmap. Do not create work merely to keep the phase sequence moving. The project owner retains final authority over scope and consequential decisions; reviewers provide evidence and challenge assumptions, not substitute approval.
+
+Each phase gate must record: (1) evidence examined, (2) exit conditions met and unmet, (3) unresolved risks and disagreements, (4) cost/resource implications, (5) recommended outcome, and (6) the person responsible for the decision. A phase must not be marked complete merely because its tasks were attempted.
+
 ### Phase 0 — Establish source baseline
 
 **Goal:** know exactly what is present before moving anything.
@@ -72,6 +87,8 @@ Tasks:
 - Confirm whether the current C2E Validator can run from a clean checkout and record exact command, environment, exit code, and output.
 
 **Exit condition:** an inventory report with source revision, evidence, classifications, and unresolved questions. No migration is implied by inventory completion.
+
+**Gate decision:** proceed to Phase 1 only if the source revision and inventory evidence are sufficiently traceable. If manifest discrepancies or inaccessible assets prevent reliable classification, hold and resolve those issues first. If the inventory reveals that a proposed LUMA continuation has no justified reusable or testable scope, recommend stopping or redefining the project rather than manufacturing a baseline.
 
 ### Phase 1 — Independent technical review
 
@@ -91,6 +108,8 @@ Tasks:
 
 **Exit condition:** a reconciled inventory with disagreements and owner decisions explicitly listed.
 
+**Gate decision:** proceed to Phase 2 only when the minimum viable scope is supported by source evidence and material disagreements are either resolved or explicitly carried as constraints. If independent review finds no worthwhile or feasible first test surface, hold, descope, or stop.
+
 ### Phase 2 — Define the minimum LUMA testable baseline
 
 **Goal:** build the smallest honest test surface, not a speculative full runtime.
@@ -103,6 +122,8 @@ Candidate work:
 - Decide what the first executable component actually is. Do not create an adapter/runtime merely because a conceptual document mentions a layer.
 
 **Exit condition:** a small, reproducible baseline with documented inputs, outputs, commands, and known limitations.
+
+**Gate decision:** proceed to Phase 3 only if the selected baseline answers a concrete question at proportionate cost. If no executable component or contract can be justified, do not create placeholder code or a speculative runtime; revise the scope or stop.
 
 ### Phase 3 — Low-cost structural and mock testing
 
@@ -123,6 +144,8 @@ Mock tests may verify interfaces, state transitions, routing, and deterministic 
 
 **Exit condition:** reproducible test report, including failures, skipped tests, and untestable claims.
 
+**Gate decision:** proceed to Phase 4 only if the mock/structural results expose a specific live-Host question that cannot be answered more cheaply. Passing mock tests is not, by itself, a reason to spend on API tests. If failures invalidate the selected contract, return to design or stop the affected work.
+
 ### Phase 4 — Blind and simulated Host comparisons
 
 **Goal:** compare Host behaviour under controlled conditions.
@@ -135,6 +158,8 @@ Mock tests may verify interfaces, state transitions, routing, and deterministic 
 - Use a clean/unpersonalized session only as a controlled test condition; do not claim it is equivalent to a fully isolated model.
 
 **Exit condition:** paired comparison report with limitations and disagreements.
+
+**Gate decision:** proceed to Phase 5 only if the comparison is sufficiently controlled to justify a live API experiment. Record whether blinding was actually maintained and any cues that may have revealed condition labels. If the comparison is confounded or inconclusive, improve the method, hold, or stop; do not treat an inconclusive comparison as positive evidence.
 
 ### Phase 5 — Live API and durability testing
 
@@ -149,6 +174,8 @@ Mock tests may verify interfaces, state transitions, routing, and deterministic 
 
 **Exit condition:** reproducible live-test record and a decision on whether further testing is justified.
 
+**Gate decision:** execute only after the owner has approved the test question, budget ceiling, data handling, and abort criteria. Stop when the question is answered, the ceiling is reached, or safety/data-integrity conditions are violated. Do not expand the experiment merely because budget remains. A negative or inconclusive result may justify redesign or stopping rather than another test cycle.
+
 ### Phase 6 — Migration and release decision
 
 **Goal:** move only assets whose role and status are understood.
@@ -160,6 +187,8 @@ Mock tests may verify interfaces, state transitions, routing, and deterministic 
 - Publish a release only after scope, licensing, safety, documentation, and test evidence are reviewed.
 
 **Exit condition:** owner-approved migration/release decision. Completion of earlier phases does not automatically authorize release.
+
+**Gate decision:** migration and release are separate approvals. The owner may approve a limited migration without approving a public release, or decide that no migration/release is warranted. Do not interpret a successful test run as automatic release authorization.
 
 ## 6. Minimum documentation set for LUMA
 

@@ -18,7 +18,7 @@
 | Manifest entries (manifest excludes itself) | 94 |
 | Manifest `file_count_excluding_manifest` | 94 |
 | Missing manifest-listed paths | 0 |
-| Actual files absent from manifest (excluding manifest) | 1 |
+| Actual files absent from manifest (excluding manifest) | 0 |
 | File-size mismatches against GitHub tree metadata | 0 |
 
 **Observed:** all 94 manifest paths resolve in the pinned tree, no additional non-manifest files were found, and the recorded byte sizes match GitHub tree metadata. The manifest declares package version `0.9-draft` and status `incremental_working_revision_not_behaviorally_validated`.

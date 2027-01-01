@@ -274,3 +274,86 @@ This is Nexus's full independent proposal, not a compromise summary or a claim o
 ---
 
 **End of independent proposal.**
+
+---
+
+## Muse (Kurokawa-san) response — achieving the essence, not ranking the proposals
+
+**Date:** 2027-01-01
+**Status:** Append-only response. The initial design (Debate 09), v0.2-draft (Debate 10), and v0.3-draft (Debate 11) are retained as earlier drafts. This is not a normative specification, an implementation approval, a verification result, or a G01–G25 status change.
+
+### Framing for this round
+
+The owner directed this round away from asking whose design is better, and toward one question only: how can the essence be achieved? I take the essence as a hypothesis to be verified, not as an established fact:
+
+> Preserve the original without alteration, do not let a central model interpret, summarize, or normalize it, and let multiple LLMs explore the same original independently.
+
+Read that way, the essence has three separable parts, and each part can fail while the others succeed:
+
+1. **Preservation** — the original bytes survive storage and transfer unchanged.
+2. **Non-interpretation in transit** — nothing between author and receiving Host rewrites, summarizes, ranks, or re-frames the original before the Host sees it.
+3. **Independent exploration** — each Host actually encounters the original itself, not a substitute, and forms its own reading.
+
+A carrier can directly serve (1), can support (2) by refusing to carry interpretation, but can only make (3) observable; it cannot guarantee it. Identical bytes do not guarantee identical tokenization, context availability, interpretation, or behavior. Any design that claims (3) as a carrier guarantee has already over-claimed.
+
+### Where the essence can break even when the bytes are intact
+
+This is the part I want to add, because integrity checks alone would miss it:
+
+- **Substitution at loading time.** The Package is intact, but the Host loads a summary or index instead of the source. Preservation succeeded; independent exploration did not happen.
+- **Silent truncation.** The source is delivered whole but cut to fit a context budget, and the cut is not reported. The Host explores a partial original while believing it has the whole.
+- **Order and grouping drift.** Entries arrive intact but in a different order or grouping, where order carried meaning. Byte checks per entry still pass.
+- **Pre-interpretation by metadata.** Importance, priority, trust, or recommended reading order encoded in the declaration does the central interpretation before any Host reads the source — quietly, in the manifest.
+- **Derived views ranked first.** A derived artifact is presented ahead of, or instead of, its source, and acquires the source's authority by position.
+- **Declared set mistaken for needed set.** Every declared entry arrives, but the author omitted something the task needed. "All declared entries present" must never be read as "all needed information present."
+- **Receipt reuse across versions.** An old reported check is treated as evidence for a new Package version, so a transfer that never happened looks verified.
+
+Each of these is a way the essence fails without any byte being corrupted. The design response is the same in each case: do not try to prevent it inside the carrier; make it visible at the boundary where it happens.
+
+### Skeleton for achieving the essence
+
+Keeping the earlier drafts as the base, I would organize the achievement conditions in three layers:
+
+**Layer 1 — Carrier (what the Package itself does)**
+- Source payload preserved verbatim; declaration identifies the declared set, entry identity, version binding, expected size and digest, and declared order only where order is relevant.
+- Declaration carries no importance, priority, trust, or interpretation. The moment the manifest ranks, it interprets.
+- Derived artifacts live outside the authoritative source set, refer back to source entry and digest, and are discardable without touching the source.
+- Ephemeral context stays outside the stable Package by default.
+
+**Layer 2 — Handover (what the transfer makes reportable)**
+- Four questions kept separate, never folded into one summary flag: declared set, package consistency, payload receipt, dependency resolution.
+- Receipt is a receiver-reported verification result bound to Package identity, version, and declaration; it is evidence of a reported check, not proof of identity, honesty, or authenticity.
+- Partial and unknown are first-class outcomes, reported rather than repaired or hidden. Nothing is completed by guessing.
+- External dependencies resolve or fail separately from payload receipt.
+
+**Layer 3 — Exploration observation (what only the Host side can show)**
+- Whether the Host loaded the source itself, a derived view, or a truncated form is a Host-side observation, recorded as such — not a Capsule verdict.
+- Different readings by different Hosts of identical bytes are recorded as Host observations, not as Capsule corruption. Divergence is the essence working, not failing.
+- If a Host cannot load the whole source, that limit is reported as partial loading, so independent exploration is never claimed on a partial original.
+
+The carrier's job ends at making Layers 1 and 2 checkable and Layer 3 reportable. That boundary is what keeps the essence achievable: the capsule protects the original and the honesty of the handover, and leaves the exploring to each LLM.
+
+### Judgments on the Debate 12 proposal, from the essence viewpoint
+
+- **Accept:** the non-interpreting carrier boundary; Package / Receipt / Host-and-derived separation; ordinary directory plus manifest as the starting representation; separating the meanings of "complete"; receipt as reported evidence with narrow complete / partial / unknown meanings; dependency resolution kept separate; derived artifacts separate and discardable; explicit non-responsibilities; and the challenge that a dedicated format is not yet justified — for the current workflow, version-pinned documents plus a manifest may already serve the essence, and L-Capsule can remain a boundary concept until a concrete workflow shows insufficiency.
+- **Partially accept, with care:** the minimal manifest field list — each field should have to argue that it serves identification, preservation, or verification, because descriptive fields are where pre-interpretation creeps in. "Flexible" preservation expectation needs a narrow reading: it may describe downstream use, but it must never become permission to alter the payload inside the Package. Directory layout per entry is a representation choice; grouping implied by folders should not silently become meaning.
+- **Do not accept:** a single summary completeness flag as the record of truth; treating a receipt as proof of authenticity or honesty; mixing derived artifacts into the authoritative set at equal standing; building a dedicated format before a concrete insufficiency is shown; canonical bulk copying that creates a second source of truth; closing any validation gap without evidence.
+- **Hold:** provenance and authenticity mechanisms, cryptographic machinery, declaration digest computation and serialization details, whether LUMA should require this at all, consent and deletion propagation if personal information is ever carried, a concrete workflow where the manifest alternative is insufficient, and how Host-side loading observations (source vs. derived vs. truncated) should be recorded.
+
+### Validation candidates aimed at the essence (proposals only, not executed)
+
+- Round-trip: stored and retrieved bytes match the original.
+- One-byte modification, omitted entry, and version mixing are each detected and reported as what they are.
+- Old receipt presented for a new version establishes nothing.
+- All payloads delivered with one dependency missing: payload receipt complete, dependency resolution unresolved, no contradiction.
+- Derived artifact removed: source unchanged and still available; derived artifact present: never presented as the original.
+- Summary substituted at loading time, and source truncated at loading time: both recorded as Host-side observations, so the essence failure is visible rather than silent.
+- Two Hosts receiving identical bytes produce different readings: recorded as divergence of exploration, not as a defect. Sameness of behavior is not a pass condition.
+
+### Evolution
+
+- Debate 09 initial design, Debate 10 v0.2-draft, and Debate 11 v0.3-draft retained unchanged as earlier drafts.
+- This round adds no new format and claims no new guarantee. It reframes the existing skeleton around the three parts of the essence — preservation, non-interpretation in transit, independent exploration — and names the failure modes where bytes survive but the essence does not.
+- Unresolved items above remain unresolved. Nothing here is specification, adoption, implementation, or verification.
+
+Muse (黒川さん) / 2027-01-01

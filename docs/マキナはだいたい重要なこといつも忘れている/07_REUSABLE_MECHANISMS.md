@@ -158,3 +158,92 @@ However, exploration tools should not automatically update Persona Core, stable 
 ## 5. Selection principle
 
 Prefer the smallest mechanism that solves a demonstrated LUMA problem. Do not port an entire Capsule or CHIMERA architecture because its concepts appear compatible.
+
+## 6. Additional candidates from the second repository pass
+
+### G. Typed reasoning transitions and Evidence provenance — AXIOM LRP
+
+Source: `Axiom-Framework/axiomFrameworkRUSTv1.5/lrp/src/lib.rs`.
+
+Concrete fields include:
+- EvidenceKind: Fact / Inference / Assumption / Retrieved / Calculated / Observed / ToolResult / Memory / Graph / Tensor / Image / Other.
+- Evidence: evidence_id, kind, payload, source, confidence, derived_from, metadata, content_hash, timestamp.
+- ReasoningTransition: before_state_id, after_state_id, operation, typed deltas, produced evidence/candidate IDs, parent transition, validation result, experiment condition, timestamp.
+- ReasoningSession: initial_state, current_cache, transitions, observer_records, capabilities, contracts, seed, condition.
+
+Candidate value: explicit traceability from evidence to state transition and candidate.
+
+Caution: the current Evidence content_hash hashes payload serialization, not the full Evidence record. Do not claim whole-record integrity.
+
+### H. In-memory hold / stale-base reconciliation — CLAY Personalization
+
+Source: `CLAY Personalization/gamma_index/index.py` and `delta_index/observer.py`.
+
+Concrete mechanisms:
+- Gamma immutable entry IDs and version/digest collision rejection.
+- explicit CANDIDATE / AVAILABLE / HELD / REJECTED / SUPERSEDED states.
+- HoldRecord with question list, preserved refs, revisit trigger, rationale and evidence ref.
+- revision-guarded pagination.
+- exact-ID resolve with expected resource/version/digest/scope.
+- Delta capture → compare → reconcile.
+- stale-base acceptance rejection.
+- user holds not auto-released by system competition resolution.
+
+Candidate value: retain ambiguous data and prevent stale candidate overwrite.
+
+Caution: the code is in-memory and does not authenticate sources, fetch payloads, persist state, or activate profiles.
+
+### I. Scene / ProposedEvent / SemanticEvent separation — RoleplayEngine
+
+Source: `RoleplayEngine/roleplay_engine.py`.
+
+Candidate value:
+- Scene as current work surface, not a transcript.
+- ProposedEvent as an uncommitted generated candidate.
+- SemanticEvent as a committed or observed event record.
+- RelationZeta outside the immutable character core.
+- World commit behind explicit authorization.
+
+Caution: public restore and target validation contain incomplete checks; use as a design example, not drop-in implementation.
+
+### J. Observer → Interpretation → Narrator — IRIS
+
+Source: `IRIS/void_iris_roleplay_engine.py`.
+
+Candidate value: ObserverFluidLayer returns measurements; IRISResonanceLayer interprets them; IRISRoleplayNarrator makes Host-facing prose/prompt.
+
+Caution: Observer omits macro_velocity while Interpreter reads it; neutral sentiment defaults to TRUST; CoreComplianceLine exerts soft force rather than hard veto. This is a separation pattern with integration defects.
+
+### K. State-update owner and read-only observer — hubCUBE / hubCORE
+
+Candidate value:
+- Force requests a change; Constraint defines the allowed set; Solver alone mutates state.
+- explicit RNG in hubCORE purecore.
+- delayed event queue.
+- separate append journal and active current state.
+
+Caution: implementations still contain mutable state leakage, shallow copy, naming collision, purge/publish lifecycle, and time/replay issues; see document 16.
+
+### L. Theory-on-demand rather than mandatory theory stack — C2E Personalization proposal v0.2
+
+Candidate value:
+- establish Host-only baseline;
+- add qualitative ledger first;
+- add one theory only for a remaining failure;
+- report theory views independently;
+- allow no-op when no personalization is needed.
+
+Caution: this remains a proposal, not an adopted C2E specification or validated personalization engine.
+
+## 7. Updated selection principle
+
+The strongest reuse candidates are now not entire repositories but small, testable responsibilities:
+1. evidence / transition provenance;
+2. explicit hold and stale-base protection;
+3. one state mutation owner;
+4. read-only observation;
+5. candidate vs commit distinction;
+6. replay conditions and explicit randomness;
+7. proportionate no-op / abstention behavior.
+
+Adoption still requires a concrete LUMA requirement and a separately testable contract.

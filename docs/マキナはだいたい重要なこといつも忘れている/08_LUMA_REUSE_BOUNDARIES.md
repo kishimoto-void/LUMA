@@ -97,3 +97,51 @@ Before adopting any recovered mechanism into LUMA, record:
 7. Whether the project owner has approved the change.
 
 Until this gate is satisfied, the mechanism remains an archive candidate.
+
+## 7. Additional second-pass non-transfer rules
+
+### 7.1 Gamma / Delta are overloaded names
+
+The following are different concepts and must not be merged by name:
+- Capsule Gamma: time/project/topic address.
+- C2E/LUMA Gamma: topic/issue/context address/index.
+- CLAY Personalization Gamma: resource discover/resolve/reference handoff.
+- Capsule Delta: closed-word state update.
+- C2E/LUMA Delta: reasoning / interpretation / update history.
+- CLAY Personalization Delta: snapshot observe/compare/reconcile.
+- LRP PLPDelta: typed transition payload for reasoning-state deltas.
+
+A cross-system adapter may be proposed later, but it must preserve the source and target semantics explicitly.
+
+### 7.2 Evidence record is not a truth engine
+
+LRP Evidence and CLAY evidence schema are record formats. A content hash, source string, confidence value, or evidence_ref does not prove:
+- source authenticity;
+- independence of two sources;
+- semantic correctness;
+- authorization to access the referenced content;
+- calibration of a confidence value.
+
+### 7.3 Safety topology is not live safety enforcement
+
+CLAY's topology validator checks a declared graph. It does not control a real host's permissions, hardware interlock, external tool execution, or risk engine. Do not reuse its PASS as a safety certification.
+
+### 7.4 Emotional simulation is not user-state measurement
+
+IRIS, EmotionalVoid, Hollowmind, and EArk use simulation variables, heuristic sentiment, geometrical features, attractor/residue state, and narrative mapping. They are not calibrated psychological measures. Do not write their values into stable user facts or Persona Core.
+
+### 7.5 Physics-style kernels are not automatically concierge runtime requirements
+
+VGE, voidCORE, GNAI, hubCORE and hubCUBE are useful mathematical or execution experiments. LUMA should not acquire vector dynamics, JAX, Numba, particle systems, or an emotional physics runtime without a specific validated requirement.
+
+### 7.6 RCP and multi-model consensus are not truth arbitration
+
+A role rotation / reasoner-observer round design does not make outputs independent. Shared prompts, inputs, retrieval, tool results, and correlated model errors must be retained as dependencies.
+
+### 7.7 Snapshot integrity is not complete replay or rollback
+
+Hash-A checks a defined Capsule payload; Hash-B checks a separate mutable payload; RoleplayEngine Hash-A0 checks a saved initial value; DCK dual hash classifies changes; LRP Evidence hashes its payload. They are different contracts. None should be described as generic tamper-proof history without separate evidence.
+
+### 7.8 No direct migration from source review
+
+The second pass found several code-level issues in the old repositories. Therefore, any migration should be from a freshly designed and tested LUMA contract, not from copying the old file and patching it opportunistically.

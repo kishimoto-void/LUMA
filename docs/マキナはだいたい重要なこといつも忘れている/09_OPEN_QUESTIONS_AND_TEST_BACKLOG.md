@@ -122,3 +122,76 @@ Should a research utility remain a separate tool rather than become part of LUMA
 3. Define T3's minimal state / operation / trace contract.
 4. Decide which ideas are relevant to a concrete LUMA requirement.
 5. Only then consider implementation or migration.
+
+## F. Second-pass repository questions
+
+### AXIOM Framework / LRP / DCK
+- **AX-DCK-01:** Can an Intent be executed more than once because completion state is not advanced?
+- **AX-DCK-02:** What happens if irreversible resource commit fails after Executor success?
+- **AX-DCK-03:** Does DCK score actually affect action choice?
+- **AX-LRP-01:** Does Evidence hash need to cover source, derived_from, confidence, metadata and timestamp?
+- **AX-LRP-02:** How is validation authority / validator version recorded?
+- **AX-LRP-03:** Does replay verify every before/after state ID and external dependency?
+- **AX-RCP-01:** Is there an executable RCP runtime, beyond the design document?
+
+### CLAY Personalization
+- **CP-RT-01:** Does adapter context use real newline characters? `render.py` currently returns a literal backslash+n separator.
+- **CP-RT-02:** Which task overlays are actually reachable through mode mapping?
+- **CP-DEL-01:** How is Delta reconcile state distinguished from a real host-confirmed activation?
+- **CP-SAFE-01:** Which live host component actually enforces the declared Safety Plane?
+- **CP-ML-01:** How are shared source dependencies recorded across model outputs?
+
+### Capsule / RoleplayEngine
+- **CAP-01:** Can restore accept a snapshot with missing Hash-A keys?
+- **CAP-02:** Does gamma_progression failure block commit?
+- **CAP-03:** Why does target validation contain `or True`?
+- **CAP-04:** What schema/version/sequence constraints apply to snapshots?
+- **CAP-05:** Can event/memory tampering or truncation be detected?
+- **CAP-06:** Can restore intentionally clear a list to empty?
+
+### IRIS / Emotional models
+- **IRIS-01:** Why does Observer omit macro_velocity while Interpreter reads it?
+- **IRIS-02:** What sentiment class is used for neutral/unknown input?
+- **IRIS-03:** Are compliance lines meant as soft force or hard constraints?
+- **HOL-01:** Where is the complete, non-abbreviated Hollowmind core?
+- **HOL-02:** Does importance updating work from the default value?
+- **EARK-01:** Are simulation conditions paired by independent matched RNG streams?
+
+### Vector / hub systems
+- **LDC-01:** Do LatentState and LatentSite contracts agree?
+- **LDC-02:** Is residue updated persistently?
+- **GNAI-01:** Are unique JAX subkeys used across parameter/state initialization?
+- **GNAI-02:** Is the learned graph intentionally dense?
+- **HUB-01:** Can hubKernel's Operator name collision break comparisons?
+- **HUB-02:** Can purged records be republished and reactivated?
+- **HUB-03:** Do journal getters leak mutable internal state?
+- **HUB-04:** Does purecore apply dt twice?
+- **HUB-05:** Does Numba kernel honor its lag argument?
+
+### C2E Personalization proposal
+- **C2E-PE-01:** What concrete failure remains after a qualitative evidence ledger?
+- **C2E-PE-02:** What is the canonical User Context owner and deletion propagation rule?
+- **C2E-PE-03:** Can any one formal theory improve the baseline enough to justify its overhead?
+- **C2E-PE-04:** Can the Host abstain from personalization when no adaptation is useful?
+
+## G. Required cross-system distinctions before adoption
+
+1. Observation is not interpretation.
+2. Interpretation is not a fact.
+3. Candidate is not accepted state.
+4. Reconciliation is not external activation.
+5. Hash comparison is not source authentication.
+6. Unit test PASS is not live model behavior PASS.
+7. Deterministic state update is not byte-identical audit history when timestamps/randomness differ.
+8. Human authorization is not automatically a persistence consent policy.
+9. Topic locator is not a user preference score.
+10. Emotional simulation metric is not a human psychological measurement.
+
+## H. Proposed order for the next technical review
+
+1. Resolve the LUMA-specific meaning of Gamma / Delta using the existing C2E source authority.
+2. Identify one concrete LUMA failure that needs evidence lineage or a candidate/commit boundary.
+3. Draft only the smallest data contract that handles that failure.
+4. Build tests for missing / stale / conflicting / unknown / rejected data before any runtime.
+5. Compare against current Host-only behavior.
+6. Only after tests show value should an old mechanism be adapted or code migrated.

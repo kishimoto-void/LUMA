@@ -107,3 +107,51 @@ These are candidate design principles, not proof that the implementations are eq
 - Which Capsule features were intended to be reused by CHIMERA, if any?
 
 Until primary sources answer these questions, preserve them as unknown.
+
+## 7. Additional research families recovered on 2027-01-01
+
+The wider repository set adds several parallel families. They should not be represented as one linear version chain.
+
+### 7.1 AXIOM Framework protocol line
+
+Axiom-Framework contains ACP / PLP Capsule / DCK implementations and specifications, plus LRP reasoning-transition structures and an RCP design document.
+
+This line focuses on:
+- integrity boundaries and dual-hash classification;
+- canonical serialization and golden vectors;
+- typed reasoning primitives and transition histories;
+- evidence provenance and derived-from relationships;
+- replay / fork / rollback;
+- multi-model roles and consensus design.
+
+The LRP implementation is a separate protocol experiment from Capsule min3. Its typed DeltaAction / DeltaKind is not the same meaning as C2E Delta.
+
+### 7.2 CLAY Personalization line
+
+CLAY Personalization v0.4.3 extends the earlier CLAY/Top Mold work into:
+- Request Envelope 1.2 and adapter context preparation;
+- Gamma resource discovery / resolve / reference handoff;
+- Delta snapshot capture / compare / reconcile;
+- non-delegable Safety Plane topology;
+- multi-model collaboration guidance;
+- outcome and iteration review contracts.
+
+Most of these are declarative contracts or in-memory reference modules. The package explicitly excludes persistent user profile storage, autonomous learning, live model orchestration, remote connectors, and live Safety Plane enforcement.
+
+### 7.3 C2E Persona and Personalization proposal line
+
+C2E v0.9-draft keeps Persona Core, Axis, Rollindex, Host responsibilities, and boundary terminology separate. A Personalization Engine proposal and three-theory skeleton were added as non-normative proposals. The v0.2 skeleton recommends a Host-only baseline and a qualitative evidence ledger before adding one formal theory at a time.
+
+### 7.4 Emotional / observation simulation line
+
+IRIS, EmotionalVoidCore, Hollowmind, and EArk explore internal state simulation, observers, interpretation, narrative rendering, re-interpretation, residue, and recovery. These do not establish psychological validity and are not direct concierge runtimes.
+
+### 7.5 Vector / triad / execution-kernel line
+
+VGE, voidCORE, ldc-triad-core, GNAI-Core, hubCUBE, hubKernel, and hubCORE explore difference fields, vector dynamics, solver boundaries, external command control, archives, and delayed state transitions.
+
+These are separate engineering experiments. Their shared mathematical or module vocabulary does not prove shared source lineage or equivalent semantics.
+
+## 8. Expanded relationship rule
+
+The newly inspected repositories do not change the rule in §4: shared names and similar diagrams are not proof of direct inheritance. The correct record is a set of related research families with overlapping design concerns and materially different runtime contracts.

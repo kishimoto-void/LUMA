@@ -62,3 +62,27 @@ When a source repository is re-examined, update the relevant note with:
 - whether the claim is source-confirmed, recollection, inference, or proposal.
 
 Do not rewrite historical uncertainty as certainty merely because a later design adopts a similar idea.
+
+## Second research pass — expanded archive (2027-01-01)
+
+The second pass expands this archive beyond the initial Capsule / CHIMERA material. It records AXIOM Framework protocols, CLAY Personalization, C2E's personalization proposal, RoleplayEngine, IRIS and emotional-dynamics experiments, and hub/vector systems.
+
+| Document | Purpose |
+|---|---|
+| [11 — AXIOM Framework DCK / LRP / RCP](11_AXIOM_FRAMEWORK_DCK_LRP_RCP_TECHNICAL_REVIEW.md) | Dual Hash classification, DCK execution-control gaps, LRP evidence/transition/replay model, RCP design-only status |
+| [12 — CLAY Personalization v0.4.3](12_CLAY_PERSONALIZATION_V043_GAMMA_DELTA_RUNTIME.md) | Concrete runtime path, Gamma/Delta algorithms, Safety Plane boundaries, code-level findings |
+| [13 — Capsule / RoleplayEngine deep dive](13_CAPSULE_ROLEPLAYENGINE_TECHNICAL_DEEP_DIVE.md) | Capsule data boundaries, Scene/Event/Zeta, commit rules, restore and validation defects |
+| [14 — IRIS / EmotionalVoid / Hollowmind / EArk](14_IRIS_EMOTIONALVOID_HOLLOWMIND_EARK_RESEARCH.md) | Observer/interpreter split, concrete field mismatch, sentiment bias, re-interpretation, residue and recovery experiments |
+| [15 — Vector / Triad / GNAI](15_VECTOR_TRIAD_LDC_GNAI_RESEARCH.md) | VGE hypotheses, voidCORE equations, LDC interface/RNG gaps, GNAI PRNG and graph attention |
+| [16 — hub systems](16_HUBCUBE_HUBKERNEL_HUBCORE_SYSTEM_REVIEW.md) | Force/Constraint/Solver, kernel command boundary, journal issues, purecore and delayed events |
+| [17 — C2E Personalization Engine](17_C2E_PERSONALIZATION_ENGINE_THREE_THEORY_AND_BOUNDARY.md) | C2E boundaries, Persona/Axis/Rollindex, Bayesian/Fuzzy/D-S proposal, v0.2 validation sequence |
+| [18 — Cross-repository mapping](18_CROSS_REPOSITORY_LINEAGE_TERMINOLOGY_AND_MAPPING.md) | Research families, Gamma/Delta naming collisions, Hash distinctions, responsibility mapping |
+| [19 — Issue and test register](19_RECOVERED_RESEARCH_ISSUE_AND_TEST_REGISTER.md) | Concrete source findings and proposed validation work across repositories |
+
+## Source and verification precision
+
+The second-pass technical notes record the exact main commit observed for each inspected repository where available. Code-level issues are labelled as static source-review findings, not runtime reproductions. Historical test logs are reported as records found in repositories; they were not rerun during this archive update.
+
+Several repositories contain design docs, partial implementations, stubs, and experimental scripts side by side. Do not infer that a documented responsibility has a working runtime merely because a class, schema, README section, or test fixture exists.
+
+The new documents deliberately retain concrete paths, fields, functions, formulas, branches, and known defects. They are research records, not normative LUMA architecture.

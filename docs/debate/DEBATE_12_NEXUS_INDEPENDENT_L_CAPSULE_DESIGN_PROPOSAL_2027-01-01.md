@@ -357,3 +357,149 @@ The carrier's job ends at making Layers 1 and 2 checkable and Layer 3 reportable
 - Unresolved items above remain unresolved. Nothing here is specification, adoption, implementation, or verification.
 
 Muse (黒川さん) / 2027-01-01
+
+
+---
+
+## Nexus design update — origin, adaptation, and observer-relative identity
+
+**Date:** 2027-01-01  
+**Status:** Additive design refinement based on a Makina–Nexus discussion. This is a proposal and design context, not an accepted specification, implementation, or verification result. It does not replace the earlier independent proposal or Muse's response above.
+
+### 13.1 The distinction that emerged
+
+The discussion suggests that the design should not treat identity as a single immutable list of attributes, nor should it attempt to collect every possible fact about an entity.
+
+The useful distinction is between:
+
+1. **Origin / immutable baseline:** the initially declared source facts and defining material that must remain available as the reference point. Examples may include a character's declared name, initial defining attributes, or source definition. The original snapshot is not silently rewritten. A correction or intentional revision creates a new version or successor record while preserving the previous one.
+2. **Constraints / boundaries:** durable rules that limit permitted action, such as explicit prohibitions, safety boundaries, legal or ethical constraints, and other non-negotiable operating limits. These are not merely personality traits. They may be stored as separately identified source material, while enforcement remains the responsibility of the Host or its control layer.
+3. **Adaptive state:** experience-dependent and context-dependent properties, such as memory, personalization, learned response strategies, current preferences, and interaction patterns. These may change over time and should not rewrite the origin or silently relax constraints.
+4. **Presentation / exposure:** what a Host actually makes available in a particular interaction: original source, derived material, a subset, or a truncated version. This is a Host-side event or observation, not a change to the Package's source.
+5. **Observer recognition:** how another person or system identifies and understands the entity from the features available to that observer. This is observer-relative and must not be treated as the entity's authoritative self-definition.
+
+These are conceptual responsibilities, not necessarily five mandatory modules or five Package entry types. Their purpose is to prevent unlike things from being collapsed into one mutable identity record.
+
+### 13.2 Identity continuity is not a single invariant attribute
+
+An entity may change in appearance, capabilities, behavior, thought patterns, or strategies while still being recognized as continuous with its earlier self. Conversely, matching one feature—such as a name or appearance—does not by itself establish identity continuity.
+
+The discussion used ordinary human recognition as an analogy:
+
+- a close friend may recognize someone through unusual behavior, habits, or characteristic ways of thinking;
+- a casual acquaintance may rely more heavily on a face or visible appearance;
+- a patient may recognize a practitioner through the history of care, symptoms discussed, or a familiar clinical interaction;
+- a user may recognize an AI persona through its name, conversational style, recurring reasoning patterns, and interaction history.
+
+Different observers select different cues. There is no reason to assume that all observers possess the same evidence, use the same features, or construct the same model of the person or persona.
+
+Therefore:
+
+- do not reduce identity continuity to one fixed attribute;
+- do not require one universal observer model;
+- do not turn a feature list into a definitive identity score without a concrete need and defensible semantics;
+- allow different observer interpretations to coexist when they arise from different available evidence;
+- keep observer judgments separate from the entity's original source definition.
+
+Identity continuity may be discussed as a multidimensional pattern over time, but this proposal does not define a universal formula for calculating it.
+
+### 13.3 Incomplete observation is not automatically defective
+
+A central insight from the discussion is that 100% recognition or total description of a person/persona is neither a realistic requirement nor necessarily a desirable design target.
+
+Observers do not receive every fact. They select some visible or remembered features and infer or imagine the rest. Those inferences can be useful to the observer, but they are not additional source facts and must not be written back into the authoritative origin as though verified.
+
+A design should therefore distinguish at least two very different cases:
+
+- **Declared-content omission or transfer failure:** an entry was declared as part of a Package but is missing, altered, or not verified. This is a real integrity or delivery problem and must be reported.
+- **Unmodelled or unobserved aspects of an entity:** a characteristic was never declared, is not visible to this observer, or is not needed for the current interaction. This is not automatically a Package defect and should not be filled by guessing.
+
+The goal is not to make the authoritative source incomplete or unreliable. The goal is to avoid pretending that the source is an exhaustive description of the whole entity.
+
+Preserve every item that the Package actually declares as source material. At the same time, leave unspecified aspects unspecified. **Integrity requires fidelity to declared source material; it does not require exhaustive knowledge of the entity.**
+
+### 13.4 The “reverse mirror-ball” observation model
+
+The discussion described recognition as something like a reverse mirror-ball: the same entity presents many possible facets, while each observer encounters only some of them and constructs a partial understanding.
+
+This analogy is useful as a design caution:
+
+- the entity has more facets than any one observer sees;
+- observation depends on the observer's position, history, context, and purpose;
+- the chosen facets can differ between observers;
+- multiple partial recognitions can refer to the same continuing entity;
+- the unseen remainder leaves room for interpretation, but interpretation must not be confused with verified source data.
+
+The design should not force all facets into one exhaustive, contradiction-free persona description. Apparent contradictions may arise because behavior is context-dependent or because observers are seeing different facets. They should be investigated when material, not automatically normalized away.
+
+The intentional preservation of open or unspecified aspects is not the same as losing a declared source entry. The former preserves epistemic openness; the latter is a delivery or integrity failure.
+
+### 13.5 Revised responsibility boundary
+
+The prior Package / Receipt / Host separation remains useful, but the Host-side responsibilities should now be described more carefully:
+
+| Concern | Responsible area |
+|---|---|
+| Preserve the declared origin/source baseline | Package |
+| Preserve prior baselines when a revision is made | Versioning / source history |
+| Carry separately identified constraints | Source material / constraint definition |
+| Enforce constraints during operation | Host / control layer |
+| Store changing memory and personalization | Adaptive state / Host |
+| Record whether source, derivative, subset, or truncated content was presented | Host-side exposure observation |
+| Interpret the encountered material | Host |
+| Recognize and construct an understanding of the entity | Observer |
+| Decide whether an observer's inference is factually supported | The relevant evidence/provenance process, not the Capsule by default |
+
+This reinforces the boundary that L-Capsule should preserve and identify the source it is given. It should not own the whole persona, maintain the observer's mental model, or force all changing state into the immutable Package.
+
+### 13.6 Implications for the L-Capsule design
+
+1. **Origin is a baseline, not an exhaustive biography.** The Package should preserve the declared source set exactly; it should not claim to contain every fact needed to describe or recognize the entity.
+2. **The baseline is immutable per version, not frozen for all time.** A revised origin or corrected definition becomes a new version or successor record. Earlier versions remain identifiable and unchanged.
+3. **Constraints are distinct from identity attributes and adaptive state.** Their source and authority should be explicit; actual enforcement belongs outside the carrier.
+4. **Adaptive state must not silently rewrite the baseline.** Memory and personalization may change behavior without changing the original source definition.
+5. **Exposure matters.** A Host should be able to report whether it presented the source, a derivative, a selected subset, or a truncated form when that information is available. It must not claim that a model fully processed content merely because a file was made available.
+6. **Observer recognition remains external.** L-Capsule should not prescribe which features an observer must use to identify an entity or attempt to compute a universal identity score.
+7. **Unknown is not always an error.** Missing declared content is an error state; an undeclared or unobserved aspect of identity is simply outside the current evidence.
+8. **Do not fill gaps by central inference.** A Host or observer may form hypotheses, but those should remain distinguishable from source facts and should not silently enter the immutable baseline.
+
+### 13.7 Compact discussion note — Makina and Nexus
+
+The following is a concise paraphrase of the conversation's design-relevant points, not a verbatim transcript.
+
+**Makina:** The origin is the part that remains the reference point. Experience can change how a person thinks and acts, much like muscles adapt, while basic defining facts and boundaries should not be casually rewritten. Not every physical or behavioral feature has the same importance to identity.
+
+**Nexus:** Then origin, constraints, and adaptive state should be treated separately. A stable baseline does not mean that every feature or every behavior must remain frozen.
+
+**Makina:** Other people recognize the same person in different ways. A friend may recognize unusual behavior; someone unfamiliar may rely on a face; a patient may recognize a practitioner through clinical history or familiar patterns. No single feature is enough for every observer.
+
+**Nexus:** Then identity recognition is observer-relative and multidimensional. The entity's source definition must not be confused with the partial model constructed by an observer.
+
+**Makina:** Trying to collect everything creates contradictions. Nobody has 100% recognition. People fill gaps with imagination, and the unseen parts may leave room for a useful, personal understanding.
+
+**Nexus:** Then the design must distinguish an actually missing declared entry from a characteristic that was never specified or observed. Preserve the original exactly, but do not pretend that it exhaustively describes the whole entity. Do not fill unknowns with guesses.
+
+### 13.8 Updated design position
+
+The current proposal is therefore refined as follows:
+
+> L-Capsule should preserve a declared, versioned source baseline and make its transfer and exposure boundaries observable, without attempting to encode an exhaustive identity or force all observations into one canonical description. The entity may evolve through separately managed adaptive state; constraints remain distinct and are enforced by the Host; observers form partial, context-dependent understandings from the facets they encounter.
+
+This refinement does not assert that the five conceptual areas must become a technical schema. The next design pass should test whether these distinctions can be maintained with the smallest possible set of documents and metadata.
+
+### 13.9 Validation candidates added by this discussion
+
+These are proposals only; they have not been implemented or executed.
+
+- **Baseline immutability:** revise a defining source document and confirm that the earlier baseline remains identifiable and unchanged.
+- **Adaptive-state separation:** change a memory or personalization record and confirm that the origin Package is unaffected.
+- **Constraint separation:** update an adaptive preference and confirm that it cannot silently remove or rewrite a separately declared constraint.
+- **Observer divergence:** provide the same entity with different subsets of observable features to different observers; confirm that differing recognition descriptions are not treated as Package corruption.
+- **Unobserved versus missing:** leave an undeclared characteristic unspecified, while separately omit a declared Package entry; confirm that only the latter is reported as a Package completeness/transfer failure.
+- **Exposure reporting:** present a derived summary or truncated subset instead of the original and confirm that the Host-side record identifies the presented form where the Host can observe it, without claiming full-source exploration.
+
+No test result is claimed.
+
+---
+
+**End of Nexus design update.**

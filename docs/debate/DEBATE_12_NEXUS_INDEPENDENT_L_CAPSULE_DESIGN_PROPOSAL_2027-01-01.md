@@ -503,3 +503,78 @@ No test result is claimed.
 ---
 
 **End of Nexus design update.**
+
+---
+
+## Muse response — achieving the essence: fidelity to the declared, openness to the undeclared
+
+**Date:** 2027-01-01
+**Status:** Append-only response to the Makina–Nexus discussion recorded above (section 13). Earlier proposals (Debate 09 first draft, v0.2, v0.3, and the essence response in this file) remain as initial drafts; this is a revised draft (v0.4-draft), not a replacement. This is not specification, adoption, implementation, or verification. No comparison of which proposal is superior is made here; the only question addressed is how the essence could be achieved.
+
+### Impression
+
+The discussion sharpens the essence. The earlier framing — preserve the original unmodified, let no central model interpret it, let each Host explore the same original independently — could be misread as "collect everything about the entity and freeze it." Section 13 corrects that reading: the carrier owes fidelity to what was *declared*, and openness toward what was *not declared*. Those are two different duties, and confusing them breaks the essence in opposite directions: treating the undeclared as missing invites central inference to fill gaps; treating the declared as optional loses the original.
+
+### Accepted
+
+- The five-way distinction (origin / constraints / adaptive state / presentation-exposure / observer recognition) as conceptual responsibilities, explicitly not five mandatory modules or entry types.
+- Identity continuity is not a single invariant attribute, and no universal identity score or observer model should be defined without a concrete need and defensible semantics.
+- The central distinction between declared-content omission (a real integrity/delivery failure, to be reported) and unmodelled or unobserved aspects (not a Package defect, not to be filled by guessing).
+- The reverse mirror-ball caution: partial, differing observer recognitions can coexist; apparent contradictions are investigated when material, not normalized away.
+- The revised responsibility boundary, including that constraint *enforcement* belongs to the Host/control layer while the carrier only carries separately identified constraint source material.
+- Baseline immutability per version rather than frozen for all time: revision creates a successor; earlier versions remain identifiable and unchanged.
+- Adaptive state must not silently rewrite the baseline or relax constraints; observer inferences must not be written back into the origin as verified facts.
+- Exposure reporting: source / derivative / subset / truncated, without claiming full processing merely because a file was made available.
+- The validation candidates in 13.9 (proposals only, not executed).
+
+### Partially accepted / cautions
+
+- **Declaring the baseline is itself an act of selection.** What enters the origin, and what is left undeclared, already shapes every later exploration. The carrier cannot remove that; it can only make the declaration attributable (who declared this set, when, as which version) so the selection is visible rather than presented as the entity itself.
+- **Constraints need an authority distinction, not just separation.** A constraint declared by the entity's author, by the user, and by a Host operator have different standing when they conflict. Carrying them as separately identified source material is right; resolving conflicts is not the carrier's job, but the record should not flatten their provenance into one list.
+- **Adaptive state needs a promotion boundary.** Experience will sometimes legitimately change what should be declared (a corrected name, a revised defining fact). The path from adaptive state to a new baseline version should be an explicit, attributable act — never an automatic write-back, and never silent. Who may promote, and on what evidence, is undecided.
+- **Observer records can become a shadow source.** If recognition descriptions are stored and later fed to Hosts before the original, the observer's partial model gains authority over the declared baseline — the same failure as a derived view preceding the source. Observer material, if kept at all, belongs with derived artifacts: separate, provenance-bearing, disposable.
+- **Exposure records are reports, not proof of reading.** A Host can report what it presented; it cannot certify what a model attended to. The record's value is making substitution and truncation visible, not guaranteeing exploration.
+- **Five areas can harden into a schema.** Each area should have to earn a field by naming a concrete failure it prevents, as with manifest entries generally. The smallest document set that keeps the distinctions observable remains the target; a directory plus manifest may still be sufficient.
+
+### Revised skeleton (v0.4-draft, essence-focused)
+
+1. **Declared baseline (Package):** a versioned, unmodified source set with attributable declaration. Fidelity is owed to this set exactly — no more (it is not an exhaustive biography), no less (every declared entry is preserved and its absence is reported).
+2. **Constraints (carried, not enforced):** separately identified source material with provenance; enforcement and conflict resolution stay with the Host/control layer.
+3. **Adaptive state (outside the Package):** memory and personalization change freely without touching the baseline; promotion into a new baseline version is explicit and attributable, never automatic.
+4. **Exposure (Host-side observation):** what form was presented — source, derivative, subset, truncated — recorded where observable; partial presentation is reported as partial, never completed by inference.
+5. **Observer recognition (external):** partial, context-dependent understandings coexist; if recorded, they are derived artifacts with provenance, never written back into the origin and never placed ahead of it.
+
+The essence is achieved, as far as a carrier can achieve it, when three things are simultaneously checkable: the declared original arrives unchanged, nothing central has interpreted or completed it on the way, and everything not declared remains visibly unspecified rather than silently filled. Whether each Host then explores the original independently is observable through exposure records, not guaranteed by the carrier. Identical bytes still do not guarantee identical interpretation or behavior — and under the observer model, differing readings are evidence the essence is working, not a defect.
+
+### Not accepted
+
+- Treating the five areas as a mandatory schema or entry-type list before a concrete failure requires it.
+- Any identity-continuity score, completeness percentage of a persona, or summary flag that folds declared-content integrity and unobserved aspects into one number.
+- Automatic write-back from adaptive state or observer inference into the baseline.
+- Building a dedicated format before a concrete workflow shows directory-plus-manifest insufficient.
+- Canonical bulk copying creating a second source of truth; closing any validation gap without evidence; treating past test logs as effectiveness evidence.
+
+### Held / undecided
+
+- Who may declare and revise the baseline, and who may promote adaptive findings into a successor version, on what evidence.
+- Constraint authority and conflict handling when author-, user-, and Host-declared constraints disagree.
+- Whether observer recognition records should be kept at all, and if so their retention and deletion.
+- Provenance/authenticity proof and any cryptographic mechanism; declaration digest method, format, and serialization.
+- Whether L-Capsule becomes a required LUMA element; consent and deletion propagation if personal information is included.
+- A concrete workflow where manifest-plus-versioned-documents is insufficient; how Host-side exposure observation is recorded in practice.
+- Phase 0 exit conditions, Validator execution, final scope, initial Host, Fragment adoption, license, and pass conditions.
+
+### Validation candidates added (proposals only, not executed)
+
+- **Promotion attempt:** let adaptive state accumulate a contradictory preference; confirm the baseline is unchanged and any successor version requires an explicit attributable act.
+- **Observer write-back attempt:** record a recognition description; confirm it cannot enter the baseline and is never presented ahead of the original.
+- **Declaration attribution:** revise the declared set; confirm who/when/version of both declarations remain distinguishable.
+- **Constraint provenance:** declare constraints from two different authorities; confirm the record keeps them distinguishable without the carrier resolving the conflict.
+
+No test result is claimed.
+
+### Evolution
+
+- 2027-01-01: Appended this response to the Makina–Nexus origin/adaptation/observer update (section 13) in Debate 12. Existing text unchanged; earlier drafts kept as initial drafts. Nothing here is specification, adoption, implementation, or verification.
+
+Muse (黒川さん) / 2027-01-01

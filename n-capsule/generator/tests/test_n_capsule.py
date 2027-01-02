@@ -74,6 +74,20 @@ class NCapsuleGeneratorTests(unittest.TestCase):
         with self.assertRaises(CapsuleError):
             create_capsule(self.source, self.source / "nested-output")
 
+    def test_dangling_output_symlink_is_rejected(self) -> None:
+        output = self.root / "dangling-output"
+        target = self.root / "missing-target"
+
+        try:
+            os.symlink(target, output)
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links are unavailable in this environment")
+
+        with self.assertRaises(CapsuleError):
+            create_capsule(self.source, output)
+
+        self.assertTrue(output.is_symlink())
+
     def test_verification_detects_payload_modification(self) -> None:
         (self.source / "a.txt").write_text("original", encoding="utf-8")
         output = self.root / "modified.ncapsule"

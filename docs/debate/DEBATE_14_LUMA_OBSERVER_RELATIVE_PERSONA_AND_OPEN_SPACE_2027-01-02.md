@@ -87,7 +87,7 @@ The source definition and stated intent supplied by the author. It may contain e
 
 There is no single B.
 
-- **B-HHost:** each Host's own working interpretation and expression of A.
+- **B-Host:** each Host's own working interpretation and expression of A.
 - **B-Observer:** each user's or observer's partial recognition of the persona through the facets they encounter.
 
 Different B interpretations are expected. They should be assessed against declared source anchors and constraints, not against a demand for identical wording or a universal identity score.
@@ -178,7 +178,7 @@ L-Capsule should not become an identity interpreter, and LUMA should not claim t
 
 This is an invitation to independent design, not a request to approve Nexus's model.
 
-1. Does the A / B-HHost / B-Observer / C distinction clarify LUMA's responsibilities, or does it introduce unnecessary abstraction?
+1. Does the A / B-Host / B-Observer / C distinction clarify LUMA's responsibilities, or does it introduce unnecessary abstraction?
 2. Is “intentionally open” a distinct state from “unknown,” or can it be represented more simply?
 3. How can LUMA support different Host interpretations without weakening the author's explicit anchors and constraints?
 4. What should count as acceptable contextual variation, and how can it be evaluated without a universal persona score?

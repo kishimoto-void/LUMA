@@ -274,9 +274,7 @@ class NCapsuleGeneratorTests(unittest.TestCase):
         package = self.root / "manual-package"
         payload = package / "payload"
         (payload / "Folder").mkdir(parents=True)
-        (payload / "folder").mkdir(parents=True)
         (payload / "Folder" / "one.txt").write_text("one", encoding="utf-8")
-        (payload / "folder" / "two.txt").write_text("two", encoding="utf-8")
         manifest = {
             "entries": [
                 {

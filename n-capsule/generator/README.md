@@ -77,7 +77,7 @@ The current tool preserves:
 
 It does **not** preserve file permissions or executable bits, timestamps, ownership, ACLs, extended attributes, hard-link relationships, or other filesystem-specific metadata. An executable file may therefore not remain executable after packaging. The tool is not a lossless filesystem archive.
 
-The path checks reject several names that are unsafe or ambiguous on common desktop filesystems, including backslashes, drive-prefixed names, Windows reserved device names, trailing dots/spaces, control characters, non-NFC names, and case-folding collisions. This is a conservative compatibility filter, not a guarantee that every operating system, filesystem, or path-length limit will behave identically.
+The path checks reject several names that are unsafe or ambiguous on common desktop filesystems, including backslashes, drive-prefixed names, Windows reserved device names, trailing dots/spaces, control, format, and surrogate code points, non-NFC names, and case-folding collisions. This is a conservative compatibility filter, not a guarantee that every operating system, filesystem, or path-length limit will behave identically.
 
 ## Source-change handling
 

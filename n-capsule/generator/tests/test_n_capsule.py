@@ -213,6 +213,63 @@ class NCapsuleGeneratorTests(unittest.TestCase):
             {issue["kind"] for issue in report["issues"]},
         )
 
+    def test_declared_empty_directory_cannot_have_declared_descendants(self) -> None:
+        package = self.root / "manual-package"
+        payload = package / "payload"
+        (payload / "empty").mkdir(parents=True)
+        (payload / "empty" / "child.txt").write_text("x", encoding="utf-8")
+        manifest = {
+            "entries": [
+                {"path": "empty", "type": "directory"},
+                {
+                    "path": "empty/child.txt",
+                    "type": "file",
+                    "size_bytes": 1,
+                    "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                },
+            ]
+        }
+        (package / "manifest.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+
+        report = verify_capsule(package)
+        self.assertIn(
+            "declaration_type_conflict",
+            {issue["kind"] for issue in report["issues"]},
+        )
+
+    def test_invalid_file_declaration_remains_visible_as_unchecked(self) -> None:
+        package = self.root / "manual-package"
+        payload = package / "payload"
+        payload.mkdir(parents=True)
+        (payload / "item.txt").write_text("content", encoding="utf-8")
+        manifest = {
+            "entries": [
+                {
+                    "path": "item.txt",
+                    "type": "file",
+                    "size_bytes": "unknown",
+                    "sha256": "invalid",
+                }
+            ]
+        }
+        (package / "manifest.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+
+        report = verify_capsule(package)
+        self.assertEqual(report["declared"]["files"], 1)
+        self.assertIn("item.txt", report["declared"]["paths"])
+        self.assertIn(
+            {"path": "item.txt", "reason": "invalid-declaration"},
+            report["unchecked"],
+        )
+        self.assertNotIn(
+            "undeclared",
+            {issue["kind"] for issue in report["issues"]},
+        )
+
     def test_manifest_case_colliding_parent_paths_are_reported(self) -> None:
         package = self.root / "manual-package"
         payload = package / "payload"

@@ -140,6 +140,8 @@ def create_capsule(source_directory: str | Path, output_directory: str | Path) -
 
     if source_input.is_symlink():
         raise CapsuleError(f"source root must not be a symbolic link: {source_input}")
+    if output_input.is_symlink():
+        raise CapsuleError(f"output path must not be a symbolic link: {output_input}")
 
     try:
         source = source_input.resolve(strict=True)

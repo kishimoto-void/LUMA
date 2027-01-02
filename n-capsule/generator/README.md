@@ -50,7 +50,7 @@ Run the tests:
 python -m unittest discover -s tests -v
 ```
 
-The CI workflow tests Python 3.9 and 3.12. No third-party Python packages are required.
+The CI workflow tests Python 3.10 and 3.12. No third-party Python packages are required.
 
 ## Current package layout
 

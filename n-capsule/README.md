@@ -1,6 +1,6 @@
 # N-Capsule — Neutral Capsule
 
-**Status:** Initial design workspace. This README is an orientation document, not a normative specification, format definition, implementation approval, or validation result.
+**Status:** Design workspace with an experimental reference generator prototype under [`generator/`](generator/). This README is an orientation document, not a normative specification, finalized format, implementation approval, or validation result.
 
 ## 1. Purpose
 
@@ -108,18 +108,18 @@ L-Capsule can serve as an early application candidate, but it must not be treate
 
 ## 9. Status
 
-N-Capsule is currently a design workspace only.
+N-Capsule remains in the design and prototype stage. An experimental Python reference generator can create and verify a directory-plus-manifest package, but it has not established a normative format or demonstrated general-purpose compatibility.
 
 This README does not establish:
 
 - a finalized specification or normative schema;
-- an implemented package format, runtime, or transfer protocol;
+- a finalized package format, production runtime, or transfer protocol;
 - security, authenticity, or trust guarantees;
 - a mandatory dependency for LUMA or L-Capsule;
 - compatibility with other systems;
 - completed validation or demonstrated general-purpose capability.
 
-The next design step is to identify a concrete package-and-handoff workflow, test whether a simple directory plus manifest is sufficient, and use any observed failure to justify further structure.
+The initial reference generator is documented in [`generator/README.md`](generator/README.md). The next design step is to exercise it against a concrete package-and-handoff workflow, test whether the directory-plus-manifest baseline is sufficient, and use observed failures—not hypothetical generality—to justify further structure.
 
 ---
 

@@ -207,7 +207,6 @@ def _inventory_source(source: Path) -> List[Dict[str, Any]]:
 
         if current_path != source and not dirnames and not filenames:
             relative = _relative_name(current_path, source)
-            all_paths.append(relative)
             entries.append({"path": relative, "type": "directory"})
 
     _validate_path_collection(all_paths)

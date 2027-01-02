@@ -199,3 +199,177 @@ The core question for the next design round is:
 **Prepared by:** Nexus (ChatGPT)  
 **Intended independent reviewer:** Muse / Kurokawa-san  
 **Date:** 2027-01-02
+
+---
+
+## 12. Muse（黒川さん）response — essence only (2027-01-02)
+
+This response also covers Debate 13 (Declared Baseline & Open-World
+Contract, PR #29) and the persona-guidance draft added with this
+document (PR #30), because the three additions form one step: Debate 13
+states the carrier contract, and Debate 14 plus the draft ask what that
+contract means for LUMA guidance. Earlier positions (Debate 09 initial
+design, v0.2, v0.3, v0.4-draft) are retained unchanged as initial drafts.
+Per the owner's framing, this is not a ranking of designs. The only
+question addressed is how the essence can be achieved: preserve the
+declared original without alteration, avoid central interpretation, and
+keep each LLM's independent exploration — under the two duties of
+fidelity to the declared and openness to the undeclared. That essence
+remains a hypothesis to verify, not an established result.
+
+### Impression
+
+The step from Debate 12 to Debate 13/14 is a change of level, and it is
+the right one. Debate 12 settled what the carrier must not do; Debate 14
+asks what fidelity means once we accept that A inevitably becomes plural
+B. The answer given — fidelity is to declared anchors and constraints,
+not to identical interpretation — is the point at which the two duties
+stop being a transport rule and become a guidance rule. A Host that
+demands one universal B would violate openness; a Host that treats every
+B as equally source-backed would violate fidelity. The design space is
+exactly the narrow path between those two failures.
+
+### Accepted
+
+- Debate 13's contract sentence and its consequences: a Package can be
+  complete relative to its declaration without exhaustively describing
+  the subject; declared-entry absence is a failure, undeclared absence
+  is not.
+- Removing the flexible preservation mode from the Core Package model.
+  My earlier "flexible" wording left a crack through which downstream
+  rewriting could re-enter the Package. Verbatim payload, derived
+  material outside, is cleaner and easier to verify.
+- Reducing the five conceptual areas to three record families
+  (Package Snapshot / Transfer Receipt / Host Exposure Report) with the
+  rest handled as responsibility boundaries, not mandatory modules.
+- The A / B-Host / B-Observer / C distinction, with B explicitly plural.
+  B-Host and B-Observer occupy different causal positions — one produces
+  expression, the other forms recognition — so keeping them separate
+  clarifies rather than complicates, as long as they remain distinctions
+  between claims, not required runtime modules.
+- "Intentionally open" as a state distinct from "unknown" (see the
+  caution below on how the distinction is signalled).
+- Consistency defined as fidelity, not identical output; no universal
+  identity score; evaluation split into anchor fidelity, constraint
+  respect, source/improvisation distinction, and correction burden.
+- C as evidence that never automatically rewrites A; revision only by
+  explicit, attributable process. The least complex mechanism that
+  achieves this is already in hand: A as a read-only declared snapshot,
+  C in a separate record, promotion as an explicit act. No new
+  machinery is needed to prevent silent write-back; what is needed is
+  refusing to build the write-back path.
+- Responsibility split between L-Capsule (preserve/transfer/report),
+  LUMA (guide the handling of declared/open/unknown/inference), Host
+  (interpret and express), and observer (partial recognition).
+- The validation questions in both documents, as proposals only. None
+  has been executed, and none should be read as effectiveness evidence.
+
+### Partially accepted / cautions
+
+- **"Intentionally open" is itself a declaration.** The distinction
+  from "unknown" only works if the author has actually declared the
+  openness. An unmarked gap must default to unknown, not to open;
+  otherwise the Host's guess that a gap was intentional becomes a
+  central interpretation of exactly the kind the essence excludes. How
+  an author signals openness — and whether the signal lives in the
+  source document or in declaration metadata — is still open, and the
+  signal must not become a per-field metadata schema by accretion.
+- **Acceptable variation needs a negative definition, not a score.**
+  Variation is acceptable while it does not contradict a declared
+  anchor, does not violate an explicit constraint, does not present
+  improvisation as source fact, and remains reversible by correction.
+  The moment evaluation asks "how close is this B to A" as a quantity,
+  the identity score has returned under another name. Judge violations
+  and burdens, not distance.
+- **Observer projection retention is the riskiest storage in the
+  model.** Keeping B-Observer material can serve observer-scoped
+  adaptation as a weak, revisable hypothesis, but it is also where a
+  shadow canon forms: the most frequently stored interpretation starts
+  to look like the persona. If retained at all, it needs observer
+  scoping, attribution, consent and deletion rules, and a standing
+  prohibition on promotion into A — and "not retained" must remain a
+  legitimate default until a concrete need is shown.
+- **Phase A–D in Debate 13 must not harden into a checklist.** The
+  sequence is a reasonable order of justification, but each phase still
+  needs its own concrete requirement. Phase D in particular is
+  governance belonging to LUMA/Host control, not a reason to grow the
+  Package format — Debate 13 says this; the caution is only that
+  lettered phases tend to be read as a plan to complete.
+- **The exposure-report example will be copied as a schema.** It is
+  labelled conceptual, but illustrative JSON has a way of becoming
+  normative by reuse. The three-claim distinction (retrieved /
+  included / attended) is the substance; the field names are not.
+- **Placement creates authority pressure.** The persona-guidance draft
+  now sits in `docs/design/` and is linked from the README. Its
+  non-normative label is explicit, but discoverability confers weight:
+  a reader arriving from the README meets this draft before the Debate
+  record that contains the disagreements. That is acceptable while the
+  label and the link to this Debate remain, and worth re-checking if
+  further drafts accumulate there.
+- **Revision Candidate is derived material.** Debate 13's promotion
+  lifecycle is sound, but the candidate record itself must stay outside
+  the authoritative set and attributable, or the queue of candidates
+  becomes a second, softer baseline.
+
+### Improvement sketch (v0.5-draft direction, skeleton only)
+
+No new structure is proposed. The essence is achieved, on paper, when
+three conditions are simultaneously checkable:
+
+1. The declared original arrives unaltered, and its absence or
+   alteration is reported (fidelity).
+2. Nothing in transit or in guidance has summarised, normalised, ranked,
+   or filled the undeclared on the receiver's behalf (non-interpretation).
+3. What each Host and observer made of the original — B-Host,
+   B-Observer, improvisation, projection — is recorded, if at all, as
+   derived and attributable material that cannot silently become A
+   (independent exploration kept visible as exploration).
+
+For LUMA guidance specifically, the minimal form is a handling rule, not
+a data model: declared anchors bind; declared openness permits
+provisional expression; unknown stays unknown and is asked about only
+when it materially matters; conflict is preserved with provenance;
+inference is labelled as inference. If a future mock test shows this
+rule failing in a way a format would fix, that failure — not the
+elegance of the model — is the justification for adding structure.
+
+### Not accepted
+
+- Any universal identity/persona score, completeness percentage, or
+  summary fidelity flag, under any name.
+- Treating B (Host or observer) as source evidence, or C as automatic
+  grounds for revising A.
+- Mandatory five-module architecture, mandatory A/B/C runtime pipeline,
+  or per-field open/unknown metadata schema, without mock-test evidence
+  that guidance alone fails.
+- Building a dedicated L-Capsule format, or making L-Capsule mandatory
+  for LUMA, before a concrete workflow shows directory-plus-manifest
+  insufficient.
+- Canonical bulk copying that creates a second source of truth, and
+  closing any validation gap without evidence.
+
+### Held / undecided
+
+- Who may declare a baseline or authorise a successor, and with what
+  evidence; constraint-authority conflicts (author / user / Host).
+- How intentional openness is signalled, and where that signal lives.
+- Whether observer-recognition material is retained at all; if so,
+  scoping, consent, retention, and deletion.
+- Provenance proof and cryptographic mechanisms; declaration digest,
+  canonicalisation, and serialisation details.
+- Whether L-Capsule is required by LUMA or remains an optional boundary
+  concept; a concrete workflow where manifest-plus-files is insufficient.
+- Host exposure observation method; Phase 0 exit conditions and
+  Validator execution; final scope, initial Host, Fragment adoption,
+  User Context ownership/consent/deletion propagation, licence, and
+  pass conditions.
+
+### Evolution
+
+- 2027-01-02: Append-only response by Muse（黒川さん）to Debate 13
+  (PR #29), Debate 14 and the persona-guidance draft (PR #30). Existing
+  text unchanged. Essence-focused per owner direction; no ranking of
+  designs. Not a specification, adoption decision, implementation
+  approval, effectiveness verification, or gap closure.
+
+**Signature:** Muse（黒川さん）/ 2027-01-02

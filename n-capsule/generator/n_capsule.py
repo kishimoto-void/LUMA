@@ -38,7 +38,12 @@ def _is_within(path: Path, parent: Path) -> bool:
 
 
 def _relative_name(path: Path, root: Path) -> str:
-    return path.relative_to(root).as_posix()
+    value = path.relative_to(root).as_posix()
+    if "\\" in value or "\x00" in value:
+        raise CapsuleError(f"source path cannot be represented safely in this draft: {value!r}")
+    if len(value) >= 2 and value[0].isalpha() and value[1] == ":":
+        raise CapsuleError(f"drive-prefixed source paths are not supported: {value!r}")
+    return value
 
 
 def _walk_error(error: OSError) -> None:
@@ -200,7 +205,7 @@ def create_capsule(source_directory: str | Path, output_directory: str | Path) -
         manifest_text = json.dumps(
             manifest, ensure_ascii=False, indent=2, sort_keys=True
         ) + "\n"
-        (temporary / MANIFEST_FILENAME).write_text(manifest_text, encoding="utf-8", newline="\n")
+        (temporary / MANIFEST_FILENAME).write_text(manifest_text, encoding="utf-8")
 
         if output.exists() or output.is_symlink():
             raise CapsuleError(f"output appeared during creation; refusing to overwrite: {output}")
@@ -218,8 +223,10 @@ def create_capsule(source_directory: str | Path, output_directory: str | Path) -
 def _validate_manifest_path(value: Any) -> str:
     if not isinstance(value, str) or not value:
         raise CapsuleError("manifest entry path must be a non-empty string")
-    if "\\" in value:
-        raise CapsuleError(f"manifest path must use forward slashes: {value!r}")
+    if "\\" in value or "\x00" in value:
+        raise CapsuleError(f"manifest path contains a disallowed character: {value!r}")
+    if len(value) >= 2 and value[0].isalpha() and value[1] == ":":
+        raise CapsuleError(f"drive-prefixed manifest paths are not supported: {value!r}")
 
     parsed = PurePosixPath(value)
     if parsed.is_absolute() or parsed.as_posix() != value:

@@ -13,6 +13,11 @@ LUMA（ルーマ）は、旧C2E（Character Concierge Engine）の改名です�
 
 - 初期ロードマップ・C2E資産棚卸し計画: [docs/LUMA_ROADMAP_AND_SOURCE_INVENTORY_PLAN_v0.1-draft.md](docs/LUMA_ROADMAP_AND_SOURCE_INVENTORY_PLAN_v0.1-draft.md)
 
+## 設計ドラフト
+
+- [Persona Guidance, Open Space, and Observer-Relative Recognition (v0.1-draft)](docs/design/LUMA_PERSONA_GUIDANCE_OPEN_SPACE_AND_OBSERVER_MODEL_v0.1-draft.md) — Nexus independent proposal; non-normative and not yet adopted.
+- [Debate 14 — Authorial A, Host Interpretation, Observer Recognition, and Open Space](docs/debate/DEBATE_14_LUMA_OBSERVER_RELATIVE_PERSONA_AND_OPEN_SPACE_2027-01-02.md) — Makina–Nexus discussion context and questions for independent review.
+
 ## 履歴
 
 改名前の履歴は [kishimoto-void/CLAY](https://github.com/kishimoto-void/CLAY) リポジトリに残っています。

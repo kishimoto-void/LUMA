@@ -4,7 +4,7 @@
 **Version:** v0.1-draft  
 **Date:** 2027-01-02  
 **Status:** Proposed; not executed. This is not an automated test, runtime test, effectiveness result, or Phase 0 gate decision.  
-**Basis:** Muse's response in [Debate 15, section 8](../debate/DEBATE_15_NEXUS_REFINEMENT_AFTER_MUSE_REVIEW_2027-01-02.md).
+**Basis:** Muse's response in [Debate 15, section 8](../../docs/debate/DEBATE_15_NEXUS_REFINEMENT_AFTER_MUSE_REVIEW_2027-01-02.md).
 
 ## 1. Purpose
 

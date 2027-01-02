@@ -245,6 +245,22 @@ class NCapsuleGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(CapsuleError, "collision"):
             create_selection_plan(self.source, self.selection)
 
+    def test_case_colliding_parent_directories_are_rejected(self) -> None:
+        upper_directory = self.source / "CaseDir"
+        lower_directory = self.source / "casedir"
+        upper_directory.mkdir()
+        try:
+            lower_directory.mkdir()
+        except OSError:
+            self.skipTest("filesystem does not allow case-distinct directory names")
+        if not lower_directory.exists() or upper_directory.samefile(lower_directory):
+            self.skipTest("filesystem normalizes case-distinct directory names")
+        (upper_directory / "A.txt").write_text("upper", encoding="utf-8")
+        (lower_directory / "B.txt").write_text("lower", encoding="utf-8")
+
+        with self.assertRaisesRegex(CapsuleError, "collision"):
+            create_selection_plan(self.source, self.selection)
+
     def test_nonportable_reserved_and_normalization_names_are_rejected(self) -> None:
         from n_capsule import _validate_portable_path
 

@@ -1,0 +1,35 @@
+name: N-Capsule generator tests
+
+on:
+  pull_request:
+    paths:
+      - "n-capsule/generator/**"
+      - ".github/workflows/n-capsule-generator-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "n-capsule/generator/**"
+      - ".github/workflows/n-capsule-generator-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Python ${{ matrix.python-version }} unit tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run N-Capsule generator tests
+        working-directory: n-capsule/generator
+        run: python -m unittest discover -s tests -v

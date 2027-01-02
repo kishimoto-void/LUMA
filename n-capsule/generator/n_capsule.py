@@ -327,7 +327,6 @@ def _load_selection_plan(selection_file: Path) -> List[Dict[str, Any]]:
 
         normalized = {"path": path, "type": entry_type, "selected": raw["selected"]}
         if entry_type == "file":
-            declared_file_paths.add(path)
             size_bytes = raw["size_bytes"]
             digest = raw["sha256"]
             if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes < 0:
@@ -734,6 +733,7 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
         paths.append(path)
 
         if entry_type == "file":
+            declared_file_paths.add(path)
             size_bytes = raw["size_bytes"]
             digest = raw["sha256"]
             if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes < 0:

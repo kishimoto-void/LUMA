@@ -213,6 +213,39 @@ class NCapsuleGeneratorTests(unittest.TestCase):
             {issue["kind"] for issue in report["issues"]},
         )
 
+    def test_manifest_case_colliding_parent_paths_are_reported(self) -> None:
+        package = self.root / "manual-package"
+        payload = package / "payload"
+        (payload / "Folder").mkdir(parents=True)
+        (payload / "folder").mkdir(parents=True)
+        (payload / "Folder" / "one.txt").write_text("one", encoding="utf-8")
+        (payload / "folder" / "two.txt").write_text("two", encoding="utf-8")
+        manifest = {
+            "entries": [
+                {
+                    "path": "Folder/one.txt",
+                    "type": "file",
+                    "size_bytes": 3,
+                    "sha256": "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+                },
+                {
+                    "path": "folder/two.txt",
+                    "type": "file",
+                    "size_bytes": 3,
+                    "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d3764d4c3e8b0a4",
+                },
+            ]
+        }
+        (package / "manifest.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+
+        report = verify_capsule(package)
+        self.assertIn(
+            "path_collision",
+            {issue["kind"] for issue in report["issues"]},
+        )
+
     def test_manifest_path_traversal_is_reported(self) -> None:
         (self.source / "item.txt").write_text("safe", encoding="utf-8")
         plan = self.make_plan()

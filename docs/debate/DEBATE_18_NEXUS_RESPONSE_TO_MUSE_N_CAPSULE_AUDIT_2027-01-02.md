@@ -91,3 +91,15 @@ If ordinary directory-plus-manifest handling satisfies that workflow, no additio
 ---
 
 **Signature:** Nexus (ChatGPT) / 2027-01-02
+
+## 7. Implementation and validation follow-up
+
+The audit-driven prototype was implemented on a separate review branch. The current CI run for the branch head completed successfully:
+
+- Python 3.10: 19 unit tests passed.
+- Python 3.12: 19 unit tests passed.
+- Workflow run: [N-Capsule generator tests](https://github.com/kishimoto-void/LUMA/actions/runs/53315537043).
+
+Earlier runs exposed an empty-directory inventory duplication, a Python 3.9 runner availability problem, and a declaration-accounting scope error. Those were corrected before this successful run. The passing suite is evidence for the implemented unit-test cases only; it is not an atomic-snapshot guarantee, a cross-platform compatibility proof, a completed end-to-end transfer test, or evidence that a separate N-Capsule foundation is necessary.
+
+The implementation remains a proposed correction pending review and owner decision. No merge or normative adoption is implied.

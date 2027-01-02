@@ -73,7 +73,7 @@ The verification output reports local package state only. It is not a transfer r
 
 The original PR #37 was merged while its own description said the tests had not yet been run. Muse subsequently reports a local Python 3.12 run with 9 passing tests. These are separate facts: the tests passed in Muse's environment, but the merge sequence was still premature.
 
-A targeted GitHub Actions workflow is added to run the generator unit tests on Python 3.9 and 3.12 for relevant pull requests and main pushes. The audit-driven implementation should be merged only after the workflow has completed successfully for its PR.
+A targeted GitHub Actions workflow is added to run the generator unit tests on Python 3.10 and 3.12 for relevant pull requests and main pushes. The audit-driven implementation should be merged only after the workflow has completed successfully for its PR.
 
 ## 6. Next evidence
 

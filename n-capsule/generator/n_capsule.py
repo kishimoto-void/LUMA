@@ -85,15 +85,18 @@ def _validate_path_collection(paths: List[str]) -> None:
             raise CapsuleError("duplicate source or manifest path: {}".format(path))
         exact.add(path)
 
-        key = unicodedata.normalize("NFC", path).casefold()
-        previous = portable.get(key)
-        if previous is not None and previous != path:
-            raise CapsuleError(
-                "case-insensitive or Unicode-normalization path collision: {!r} and {!r}".format(
-                    previous, path
+        parts = path.split("/")
+        for end in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:end])
+            key = unicodedata.normalize("NFC", prefix).casefold()
+            previous = portable.get(key)
+            if previous is not None and previous != prefix:
+                raise CapsuleError(
+                    "case-insensitive or Unicode-normalization path collision: {!r} and {!r}".format(
+                        previous, prefix
+                    )
                 )
-            )
-        portable[key] = path
+            portable[key] = prefix
 
 
 def _relative_name(path: Path, root: Path) -> str:
@@ -577,19 +580,22 @@ def _scan_payload(payload_root: Path, issues: List[Dict[str, Any]]) -> Tuple[Set
 
     portable: Dict[str, str] = {}
     for path in all_paths:
-        key = unicodedata.normalize("NFC", path).casefold()
-        previous = portable.get(key)
-        if previous is not None and previous != path:
-            _add_issue(
-                issues,
-                "path_collision",
-                "payload paths collide on common case-insensitive or normalized filesystems",
-                path,
-            )
-            unsupported_paths.add(path)
-            unsupported_paths.add(previous)
-        else:
-            portable[key] = path
+        parts = path.split("/")
+        for end in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:end])
+            key = unicodedata.normalize("NFC", prefix).casefold()
+            previous = portable.get(key)
+            if previous is not None and previous != prefix:
+                _add_issue(
+                    issues,
+                    "path_collision",
+                    "payload paths collide on common case-insensitive or normalized filesystems",
+                    prefix,
+                )
+                unsupported_paths.add(path)
+                unsupported_paths.add(previous)
+            else:
+                portable[key] = prefix
 
     return actual_files, actual_directories, unsupported_paths
 

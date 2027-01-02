@@ -327,6 +327,7 @@ def _load_selection_plan(selection_file: Path) -> List[Dict[str, Any]]:
 
         normalized = {"path": path, "type": entry_type, "selected": raw["selected"]}
         if entry_type == "file":
+            declared_file_paths.add(path)
             size_bytes = raw["size_bytes"]
             digest = raw["sha256"]
             if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes < 0:
@@ -606,6 +607,7 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
     checked_files: List[str] = []
     checked_directories: List[str] = []
     declared_files: Dict[str, Dict[str, Any]] = {}
+    declared_file_paths: Set[str] = set()
     declared_directories: Set[str] = set()
 
     report: Dict[str, Any] = {
@@ -767,7 +769,7 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
             else:
                 portable_declarations[key] = prefix
 
-    file_paths = set(declared_files)
+    file_paths = set(declared_file_paths)
     for file_path in file_paths:
         parts = PurePosixPath(file_path).parts
         for end in range(1, len(parts)):
@@ -781,11 +783,21 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
                 )
 
     report["declared"] = {
-        "entries": len(declared_files) + len(declared_directories),
-        "files": len(declared_files),
+        "entries": len(declared_file_paths) + len(declared_directories),
+        "files": len(declared_file_paths),
         "empty_directories": len(declared_directories),
-        "paths": sorted(list(declared_files) + list(declared_directories)),
+        "paths": sorted(list(declared_file_paths) + list(declared_directories)),
     }
+
+    for directory_path in sorted(declared_directories):
+        prefix = directory_path + "/"
+        if any(path.startswith(prefix) for path in declared_file_paths | declared_directories):
+            _add_issue(
+                issues,
+                "declaration_type_conflict",
+                "directory entry is not empty because another entry is nested below it",
+                directory_path,
+            )
 
     if PAYLOAD_DIRECTORY not in root_items:
         _add_issue(issues, "payload_missing", "payload directory is missing")

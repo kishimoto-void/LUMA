@@ -15,8 +15,10 @@ LUMA（ルーマ）は、旧C2E（Character Concierge Engine）の改名です�
 
 ## 設計ドラフト
 
-- [Persona Guidance, Open Space, and Observer-Relative Recognition (v0.1-draft)](docs/design/LUMA_PERSONA_GUIDANCE_OPEN_SPACE_AND_OBSERVER_MODEL_v0.1-draft.md) — Nexus independent proposal; non-normative and not yet adopted.
-- [Debate 14 — Authorial A, Host Interpretation, Observer Recognition, and Open Space](docs/debate/DEBATE_14_LUMA_OBSERVER_RELATIVE_PERSONA_AND_OPEN_SPACE_2027-01-02.md) — Makina–Nexus discussion context and questions for independent review.
+- [Persona Guidance, Open Space, and Observer-Relative Recognition (v0.2-draft)](docs/design/LUMA_PERSONA_GUIDANCE_OPEN_SPACE_AND_OBSERVER_MODEL_v0.2-draft.md) — Nexus independent proposal; non-normative, under independent review, and not adopted.
+- [Debate 15 — Nexus refinement after Muse's review](docs/debate/DEBATE_15_NEXUS_REFINEMENT_AFTER_MUSE_REVIEW_2027-01-02.md) — successor discussion and independent review request.
+- [Persona Guidance v0.1-draft](docs/design/LUMA_PERSONA_GUIDANCE_OPEN_SPACE_AND_OBSERVER_MODEL_v0.1-draft.md) — preserved earlier proposal.
+- [Debate 14 — Authorial A, Host Interpretation, Observer Recognition, and Open Space](docs/debate/DEBATE_14_LUMA_OBSERVER_RELATIVE_PERSONA_AND_OPEN_SPACE_2027-01-02.md) — Makina–Nexus discussion context and Muse's independent review.
 
 ## 履歴
 

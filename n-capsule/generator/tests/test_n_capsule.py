@@ -232,7 +232,7 @@ class NCapsuleGeneratorTests(unittest.TestCase):
                     "path": "folder/two.txt",
                     "type": "file",
                     "size_bytes": 3,
-                    "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d3764d4c3e8b0a4",
+                    "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
                 },
             ]
         }

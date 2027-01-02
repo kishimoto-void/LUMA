@@ -92,7 +92,7 @@ This is best-effort change detection, **not an atomic filesystem snapshot**. The
 The report distinguishes:
 
 - **declared:** entries listed in the manifest;
-- **received:** files and directories currently observed in the package;
+- **received:** files and directories currently observed inside the package at verification time. This is an observation label, not evidence that a transfer event occurred;
 - **checked:** files whose size and digest were computed, plus directory structure checked;
 - **unchecked:** declared entries that could not be checked;
 - **issues:** separate categories such as missing, altered, undeclared, unsupported, type mismatch, and unsupported manifest fields.

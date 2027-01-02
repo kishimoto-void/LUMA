@@ -229,6 +229,8 @@ def create_selection_plan(source_directory: PathInput, selection_file: PathInput
 
     if source_input.is_symlink():
         raise CapsuleError("source root must not be a symbolic link")
+    if selection_input.is_symlink():
+        raise CapsuleError("selection plan must not be a symbolic link")
 
     try:
         source = source_input.resolve(strict=True)

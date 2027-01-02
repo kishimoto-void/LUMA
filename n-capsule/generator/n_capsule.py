@@ -65,7 +65,7 @@ def _validate_portable_path(value: Any) -> str:
         if part.endswith((".", " ")):
             raise CapsuleError("path components must not end in a dot or space")
         if any(
-            character in '<>:"|?*' or unicodedata.category(character) == "Cc"
+            character in '<>:"|?*' or unicodedata.category(character) in {"Cc", "Cf", "Cs"}
             for character in part
         ):
             raise CapsuleError("path contains a character unsupported by common desktop filesystems")
@@ -752,17 +752,20 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
 
     portable_declarations: Dict[str, str] = {}
     for path in paths:
-        key = unicodedata.normalize("NFC", path).casefold()
-        previous = portable_declarations.get(key)
-        if previous is not None and previous != path:
-            _add_issue(
-                issues,
-                "path_collision",
-                "declarations collide on common case-insensitive or normalized filesystems",
-                path,
-            )
-        else:
-            portable_declarations[key] = path
+        parts = path.split("/")
+        for end in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:end])
+            key = unicodedata.normalize("NFC", prefix).casefold()
+            previous = portable_declarations.get(key)
+            if previous is not None and previous != prefix:
+                _add_issue(
+                    issues,
+                    "path_collision",
+                    "declarations collide on common case-insensitive or normalized filesystems",
+                    prefix,
+                )
+            else:
+                portable_declarations[key] = prefix
 
     file_paths = set(declared_files)
     for file_path in file_paths:
@@ -810,7 +813,15 @@ def verify_capsule(package_directory: PathInput) -> Dict[str, Any]:
         )
         return report
 
-    actual_files, actual_directories, unsupported_paths = _scan_payload(payload_root, issues)
+    try:
+        actual_files, actual_directories, unsupported_paths = _scan_payload(payload_root, issues)
+    except OSError as exc:
+        _add_issue(issues, "payload_unreadable", "cannot scan payload: {}".format(exc))
+        unchecked.extend(
+            {"path": path, "reason": "payload-unreadable"}
+            for path in report["declared"]["paths"]
+        )
+        return report
 
     expected_directories: Set[str] = set(declared_directories)
     for path in list(file_paths) + list(declared_directories):

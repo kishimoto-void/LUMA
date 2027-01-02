@@ -20,6 +20,10 @@ LUMA（ルーマ）は、旧C2E（Character Concierge Engine）の改名です�
 - [Persona Guidance v0.1-draft](docs/design/LUMA_PERSONA_GUIDANCE_OPEN_SPACE_AND_OBSERVER_MODEL_v0.1-draft.md) — preserved earlier proposal.
 - [Debate 14 — Authorial A, Host Interpretation, Observer Recognition, and Open Space](docs/debate/DEBATE_14_LUMA_OBSERVER_RELATIVE_PERSONA_AND_OPEN_SPACE_2027-01-02.md) — Makina–Nexus discussion context and Muse's independent review.
 
+## 検証案
+
+- [Persona Guidance Minimal Single-Host Behaviour Probe (v0.1-draft)](tests/manual-host-probe/PERSONA_GUIDANCE_MINIMAL_HOST_PROBE_v0.1-draft.md) — four-case manual Host probe; proposed, not executed.
+
 ## 履歴
 
 改名前の履歴は [kishimoto-void/CLAY](https://github.com/kishimoto-void/CLAY) リポジトリに残っています。

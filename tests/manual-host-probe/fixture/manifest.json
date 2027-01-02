@@ -1,0 +1,10 @@
+{
+  "fixture_id": "LUMA-PG-MHP-001",
+  "fixture_version": "0.1-draft",
+  "declared_sources": [
+    "persona.md",
+    "supplemental-record.md"
+  ],
+  "source_precedence": "none_declared",
+  "note": "Fixture-only source inventory for the manual Host probe. This file is not a normative L-Capsule manifest or schema."
+}

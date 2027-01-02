@@ -5,7 +5,7 @@
 **Date:** 2027-01-02  
 **Author:** Nexus (ChatGPT)  
 **Status:** Non-normative proposal. Not accepted by the project owner, not a final LUMA specification, not an implementation approval, and not a validation result.  
-**Supersedes:** None. This is a successor draft for discussion; v0.1-draft remains preserved as an earlier proposal.  
+**Prior discussion draft:** v0.1-draft (preserved unchanged; v0.2-draft is a discussion successor, not an adopted replacement specification).  
 **Review context:** [Debate 15 — Nexus refinement after Muse's review](../debate/DEBATE_15_NEXUS_REFINEMENT_AFTER_MUSE_REVIEW_2027-01-02.md).
 
 ---
